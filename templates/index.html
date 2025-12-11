@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Weather Lookup • Weather App</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div class="brand-wrap">
+        <h1 class="brand">Weather Lookup</h1>
+        <p class="tag">Fast, minimal & beautiful</p>
+      </div>
+
+      <div class="theme-wrap">
+        <button id="themeToggle" aria-label="Toggle theme" class="theme-toggle">
+          <span class="sun">☀️</span>
+          <span class="toggle-knob" aria-hidden="true"></span>
+          <span class="moon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="card">
+        <form id="searchForm" class="search-form" onsubmit="return false;">
+          <input id="location" type="text" placeholder="City or city, country (e.g., Paris or Paris,FR)" autocomplete="off"/>
+          <div class="actions">
+            <button id="searchBtn" class="btn primary">Get Weather</button>
+            <button id="geoBtn" class="btn ghost" type="button">Use My Location</button>
+          </div>
+        </form>
+
+        <div id="error" class="error hidden"></div>
+
+        <div id="result" class="result hidden" role="region" aria-live="polite">
+          <div class="head">
+            <div class="left">
+              <div id="locName" class="loc-name">—</div>
+              <div id="desc" class="desc muted">—</div>
+            </div>
+            <div class="right">
+              <img id="icon" class="icon" src="" alt="" />
+              <div id="temp" class="temp">--°C</div>
+              <div id="feels" class="muted small">Feels like --</div>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="stat">
+              <div class="label">Humidity</div>
+              <div id="humidity" class="value">--%</div>
+            </div>
+            <div class="stat">
+              <div class="label">Pressure</div>
+              <div id="pressure" class="value">-- hPa</div>
+            </div>
+            <div class="stat">
+              <div class="label">Wind</div>
+              <div id="wind" class="value">-- m/s</div>
+            </div>
+            <div class="stat">
+              <div class="label">Clouds</div>
+              <div id="clouds" class="value">--%</div>
+            </div>
+            <div class="stat wide">
+              <div class="label">Sunrise</div>
+              <div id="sunrise" class="value">--</div>
+            </div>
+            <div class="stat wide">
+              <div class="label">Sunset</div>
+              <div id="sunset" class="value">--</div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="card-foot muted">Powered by OpenWeatherMap • temperatures in °C</footer>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

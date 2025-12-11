@@ -1,0 +1,296 @@
+/* styles.css — Complete updated stylesheet with polished light/dark themes, animations,
+   glassmorphism card, responsive layout, and autocomplete dropdown.
+   Replace your existing styles.css with this file.
+*/
+
+/* --------------------
+   Theme variables
+   -------------------- */
+:root{
+  --bg: #061017;
+  --page-pad: 28px;
+  --card-bg: rgba(255,255,255,0.03);
+  --glass: rgba(255,255,255,0.03);
+  --text: #e9f1f5;
+  --muted: #98a4ad;
+  --accent: linear-gradient(90deg,#7bd389,#66b2ff);
+  --accent-solid: #66b2ff;
+  --radius: 14px;
+  --glass-border: rgba(255,255,255,0.03);
+  --shadow: 0 12px 40px rgba(2,6,12,0.6);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  transition: background 300ms ease, color 300ms ease;
+}
+
+/* Light theme overrides */
+body.light {
+  --bg: linear-gradient(180deg,#f6f8fb,#eef4fb);
+  --card-bg: rgba(11,21,32,0.04);
+  --glass: rgba(11,21,32,0.03);
+  --text: #071425;
+  --muted: #4b5963;
+  --accent-solid: #007a8a;
+  --glass-border: rgba(11,21,32,0.06);
+  --shadow: 0 12px 30px rgba(12,19,24,0.06);
+}
+
+/* --------------------
+   Base resets & layout
+   -------------------- */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  color:var(--text);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* wrapper */
+.wrap{
+  max-width:980px;
+  margin:0 auto;
+  padding:var(--page-pad);
+}
+
+/* header */
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:18px 0;
+}
+.brand{font-size:1.3rem;margin:0}
+.tag{margin:2px 0 0;font-size:.9rem;color:var(--muted)}
+
+/* --------------------
+   Theme toggle
+   -------------------- */
+.theme-toggle{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+  padding:6px;
+}
+.theme-toggle .sun,
+.theme-toggle .moon{
+  font-size:18px;
+  opacity:.95;
+  user-select:none;
+}
+.theme-toggle .toggle-knob{
+  width:44px;
+  height:26px;
+  border-radius:999px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  border: 1px solid var(--glass-border);
+  position:relative;
+  transition: all 300ms ease;
+  box-shadow: inset 0 -6px 18px rgba(0,0,0,0.12);
+}
+body.light .theme-toggle .toggle-knob{
+  background: linear-gradient(90deg, rgba(0,0,0,0.04), rgba(0,0,0,0.02));
+}
+.theme-toggle .toggle-knob::after{
+  content:"";
+  position:absolute;
+  top:3px;
+  left:3px;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:var(--accent-solid);
+  box-shadow:0 6px 14px rgba(102,178,255,0.18);
+  transition: transform 300ms cubic-bezier(.2,.9,.3,1), background 300ms ease;
+}
+body.light .theme-toggle .toggle-knob::after{
+  transform: translateX(18px);
+  background:var(--accent-solid);
+  box-shadow:0 6px 14px rgba(0,122,138,0.12);
+}
+
+/* --------------------
+   Card & main layout
+   -------------------- */
+.main{display:flex;justify-content:center;align-items:flex-start;padding:10px 0 60px}
+.card{
+  width:100%;
+  max-width:760px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));
+  border-radius:var(--radius);
+  padding:20px;
+  border:1px solid var(--glass-border);
+  box-shadow:var(--shadow);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.card:hover{transform: translateY(-6px)}
+
+/* --------------------
+   Form
+   -------------------- */
+.search-form{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  margin-bottom:14px;
+}
+.search-form input[type="text"]{
+  flex:1;
+  padding:14px 16px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.03);
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+  color:var(--text);
+  outline:none;
+  font-size:1rem;
+  transition: box-shadow .15s ease, border-color .15s ease;
+}
+.search-form input:focus{
+  box-shadow:0 6px 18px rgba(50,120,255,0.07);
+  border-color: rgba(102,178,255,0.25);
+}
+
+/* buttons */
+.actions{display:flex;gap:10px}
+.btn{
+  padding:10px 14px;
+  border-radius:10px;
+  border:0;
+  cursor:pointer;
+  font-weight:600;
+}
+.btn.primary{
+  background:var(--accent);
+  color:white;
+  box-shadow: 0 8px 18px rgba(50,120,255,0.08);
+}
+.btn.ghost{
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.04);
+  color:var(--text);
+}
+
+/* --------------------
+   Error box
+   -------------------- */
+.error{
+  margin:10px 0;
+  padding:12px;
+  background: rgba(255,0,0,0.06);
+  color: #ffb3b3;
+  border-radius:8px;
+  border:1px solid rgba(255,0,0,0.08);
+}
+
+/* --------------------
+   Result section
+   -------------------- */
+.result{margin-top:12px}
+.head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+  padding-bottom:12px;
+  border-bottom:1px solid rgba(255,255,255,0.03);
+}
+.left{}
+.loc-name{font-size:1.25rem;font-weight:700}
+.desc{color:var(--muted);margin-top:4px}
+
+.right{
+  text-align:right;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  justify-content:flex-end;
+}
+.icon{
+  width:76px;
+  height:76px;
+  filter:drop-shadow(0 8px 20px rgba(0,0,0,0.35));
+  border-radius:12px;
+  background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));
+  padding:6px;
+  object-fit:contain;
+}
+.temp{font-size:2rem;font-weight:800}
+.small{font-size:.9rem}
+.muted{color:var(--muted)}
+
+/* --------------------
+   Grid stats
+   -------------------- */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:12px;
+  margin-top:12px;
+}
+.stat{
+  background:rgba(255,255,255,0.01);
+  padding:12px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.02);
+}
+.stat .label{font-size:.85rem;color:var(--muted)}
+.stat .value{font-size:1.05rem;font-weight:700;margin-top:6px}
+.stat.wide{grid-column:span 2}
+
+/* footer */
+.card-foot{margin-top:14px;font-size:.9rem;color:var(--muted)}
+
+/* --------------------
+   Autocomplete dropdown
+   -------------------- */
+/* This positions the dropdown just after the input element in the flow.
+   Because we insert the container after the input, it will display beneath it. */
+.autocomplete-list{
+  position:relative;
+  margin-top:8px;
+  max-height:260px;
+  overflow:auto;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.04);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  box-shadow: 0 10px 30px rgba(2,6,12,0.45);
+  padding:6px;
+  z-index: 80;
+}
+.autocomplete-list.hidden{display:none}
+.autocomplete-item{
+  padding:8px 10px;
+  border-radius:8px;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  transition: background 120ms ease, transform 80ms ease;
+}
+.autocomplete-item .ac-title{font-weight:700}
+.autocomplete-item .ac-sub{font-size:.85rem;color:var(--muted)}
+.autocomplete-item:hover,
+.autocomplete-item.active{
+  background: linear-gradient(90deg, rgba(102,178,255,0.06), rgba(123,211,137,0.02));
+  transform: translateY(-1px);
+}
+
+/* --------------------
+   Responsive tweaks
+   -------------------- */
+@media (max-width:720px){
+  .right{flex-direction:row-reverse}
+  .icon{width:60px;height:60px}
+  .temp{font-size:1.6rem}
+  .stat.wide{grid-column:span 1}
+  .wrap{padding:16px}
+}
+
+/* small utility classes */
+.hidden{display:none}
+.sr-only{position:absolute;left:-9999px}
