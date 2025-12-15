@@ -135,7 +135,7 @@ OpenWeatherMap API – Weather and geocoding
 
 Flask – Lightweight Python backend
 
-Developer: Abhishuman Roy (abhishuman18)
+Developer: Abhishuman Roy (abhishuman18) and Arushi Sengupta (arushi23git)
 
 🛡 License
 
